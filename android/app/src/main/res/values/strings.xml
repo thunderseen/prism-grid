@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Prism Grid</string>
+    <string name="title_activity_main">Prism Grid</string>
+    <string name="package_name">com.prismstudio.prismgrid</string>
+    <string name="custom_url_scheme">com.prismstudio.prismgrid</string>
+    <!-- Replace with your real AdMob App ID from admob.google.com before publishing -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>
