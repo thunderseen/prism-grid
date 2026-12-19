@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Prism Grid — Funny Cat Block &amp; Combo Puzzle</title>
+    <meta
+      name="description"
+      content="Place glossy jewel blocks onto an 8x8 porcelain board with a live reacting meme cat coach, chain glowing combos, and beat the Daily Prism Challenge."
+    />
+    <meta name="theme-color" content="#F4EFE6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.json" />
+    <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+
+    <!--
+      WEB PORTAL SDK HOOKS (uncomment the single line matching the portal you upload to):
+      CrazyGames: <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+      Poki:       <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BGw1uopx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BrGny8cU.css">
+  </head>
+  <body>
+    <main id="app" class="app-shell" aria-label="Prism Grid Puzzle Game">
+      <!-- Non-blocking Milestone Toast -->
+      <div id="milestone-toast" class="milestone-toast hidden" role="status" aria-live="polite">
+        <span class="mt-gem" aria-hidden="true">◆</span>
+        <span id="milestone-toast-text">First Clear! +10 Shards</span>
+      </div>
+
+      <!-- Compact Top Navigation with Funny Cat Meme Photo Icon -->
+      <header class="top-bar">
+        <div class="brand-group">
+          <img
+            id="brand-cat-icon"
+            class="brand-cat-photo"
+            alt="Prism Grid Cat"
+            width="34"
+            height="34"
+          />
+          <div class="brand-copy">
+            <h1>Prism Grid</h1>
+          </div>
+        </div>
+
+        <nav class="mode-switch" aria-label="Game Mode">
+          <button id="mode-classic-btn" class="mode-pill is-active" type="button">Classic</button>
+          <button id="mode-daily-btn" class="mode-pill" type="button">
+            Daily
+            <span id="daily-dot" class="daily-dot" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <div class="utility-actions">
+          <button id="shop-btn" class="shard-chip" type="button" aria-label="Open Theme Studio and Shop">
+            <span class="shard-gem" aria-hidden="true">◆</span>
+            <span id="shard-count" class="tabular">50</span>
+          </button>
+          <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle Sound">
+            <svg id="sound-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button id="menu-btn" class="icon-btn" type="button" aria-label="Open Settings and Help">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Score & Streak Telemetry Strip -->
+      <section class="score-strip" aria-label="Score Status">
+        <div class="stat-side stat-left">
+          <span class="stat-label" id="left-stat-label">BEST</span>
+          <span class="stat-val tabular" id="best-score">0</span>
+        </div>
+
+        <div class="score-center">
+          <span id="current-score" class="main-score tabular">0</span>
+          <div id="daily-progress-wrap" class="daily-progress hidden">
+            <div class="daily-bar">
+              <div id="daily-bar-fill" class="daily-bar-fill"></div>
+            </div>
+            <span id="daily-progress-text" class="daily-progress-text tabular">0 / 500</span>
+          </div>
+        </div>
+
+        <div class="stat-side stat-right">
+          <span class="stat-label">STREAK</span>
+          <span class="stat-val tabular" id="streak-val">—</span>
+        </div>
+      </section>
+
+      <!-- Live Reacting Meme Cat Companion + Smart Hint / Daily Gift -->
+      <button id="cat-coach-btn" class="cat-coach" type="button" aria-label="Tap meme cat for smart move hint or daily gift">
+        <img id="cat-avatar" class="cat-avatar" alt="Meme Cat Reaction" width="38" height="38" />
+        <span id="cat-speech" class="cat-speech">Drag a block onto the board!</span>
+        <span id="cat-action-pill" class="cat-action-pill">HINT</span>
+      </button>
+
+      <!-- Contextual Power-Up Targeting Hint -->
+      <div id="powerup-banner" class="powerup-banner hidden" role="status">
+        <span id="powerup-banner-text">Tap a tray piece to rotate 90°</span>
+        <button id="powerup-cancel-btn" class="banner-cancel-btn" type="button">Cancel</button>
+      </div>
+
+      <!-- Unified High-DPI Board + Piece Tray Canvas -->
+      <section class="stage-wrap">
+        <canvas id="game-canvas" aria-label="8 by 8 puzzle board and 3 piece tray"></canvas>
+      </section>
+
+      <!-- Tactile Bottom Power-Up Dock -->
+      <footer class="powerup-dock" aria-label="Power-Ups">
+        <button id="pu-rotate" class="pu-btn" type="button">
+          <span class="pu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+          </span>
+          <span class="pu-name">Rotate</span>
+          <span id="pu-rotate-badge" class="pu-badge tabular">3</span>
+        </button>
+
+        <button id="pu-blast" class="pu-btn" type="button">
+          <span class="pu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+            </svg>
+          </span>
+          <span class="pu-name">Blast 3×3</span>
+          <span id="pu-blast-badge" class="pu-badge tabular">2</span>
+        </button>
+
+        <button id="pu-refresh" class="pu-btn" type="button">
+          <span class="pu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </span>
+          <span class="pu-name">Swap Tray</span>
+          <span id="pu-refresh-badge" class="pu-badge tabular">2</span>
+        </button>
+      </footer>
+
+      <!-- Modal Host -->
+      <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+    </main>
+
+  </body>
+</html>

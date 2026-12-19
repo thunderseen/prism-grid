@@ -1,0 +1,24 @@
+{
+  "name": "Prism Grid — Block & Combo Puzzle",
+  "short_name": "Prism Grid",
+  "description": "Tactile 8x8 ceramic block puzzle with combo streaks, power-ups, and Daily Prism Challenges.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
